@@ -1,0 +1,271 @@
+import { Mail, Phone, MapPin, Clock, Send, MessageCircle, Calendar, Users } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+
+const Contato = () => {
+  const contactInfo = [
+    {
+      icon: Mail,
+      title: "Email",
+      content: "pet.estatistica@ufc.br",
+      description: "Resposta em até 24 horas",
+    },
+    {
+      icon: Phone,
+      title: "Telefone",
+      content: "(85) 3366-9000",
+      description: "Segunda a sexta, 8h às 17h",
+    },
+    {
+      icon: MapPin,
+      title: "Endereço",
+      content: "Campus do Pici, Bloco 910",
+      description: "Fortaleza - CE, 60440-900",
+    },
+    {
+      icon: Clock,
+      title: "Horários",
+      content: "Segunda a sexta: 8h às 17h",
+      description: "Sábados: 8h às 12h",
+    },
+  ];
+
+  const socialLinks = [
+    { name: "Instagram", url: "#", color: "bg-pink-500" },
+    { name: "Facebook", url: "#", color: "bg-blue-600" },
+    { name: "LinkedIn", url: "#", color: "bg-blue-700" },
+    { name: "Twitter", url: "#", color: "bg-blue-400" },
+  ];
+
+  const team = [
+    {
+      name: "Prof. Dr. João Silva",
+      role: "Tutor do PET",
+      email: "joao.silva@ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+    {
+      name: "Maria Clara Santos",
+      role: "Coordenadora de Projetos",
+      email: "maria.clara@alu.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+    {
+      name: "Pedro Lima Costa",
+      role: "Coordenador de Eventos",
+      email: "pedro.lima@alu.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <section className="py-20 bg-gradient-hero text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            Entre em Contato
+          </h1>
+          <p className="text-xl opacity-90 max-w-3xl mx-auto">
+            Estamos sempre prontos para esclarecer dúvidas, receber sugestões e estabelecer parcerias
+          </p>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          {/* Contact Form */}
+          <div className="lg:col-span-2">
+            <Card className="shadow-medium">
+              <CardHeader>
+                <CardTitle className="text-2xl flex items-center">
+                  <MessageCircle className="h-6 w-6 mr-2 text-primary" />
+                  Envie sua Mensagem
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="name">Nome Completo</Label>
+                    <Input id="name" placeholder="Seu nome" className="mt-1" />
+                  </div>
+                  <div>
+                    <Label htmlFor="email">Email</Label>
+                    <Input id="email" type="email" placeholder="seu@email.com" className="mt-1" />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="phone">Telefone (opcional)</Label>
+                    <Input id="phone" placeholder="(85) 99999-9999" className="mt-1" />
+                  </div>
+                  <div>
+                    <Label htmlFor="subject">Assunto</Label>
+                    <Input id="subject" placeholder="Assunto da mensagem" className="mt-1" />
+                  </div>
+                </div>
+
+                <div>
+                  <Label htmlFor="message">Mensagem</Label>
+                  <Textarea 
+                    id="message" 
+                    placeholder="Escreva sua mensagem aqui..." 
+                    className="mt-1 min-h-32"
+                  />
+                </div>
+
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" id="newsletter" className="rounded" />
+                  <Label htmlFor="newsletter" className="text-sm">
+                    Desejo receber notificações sobre eventos e atividades do PET
+                  </Label>
+                </div>
+
+                <Button size="lg" className="w-full md:w-auto">
+                  <Send className="h-4 w-4 mr-2" />
+                  Enviar Mensagem
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Contact Info */}
+          <div className="space-y-6">
+            <Card className="shadow-medium">
+              <CardHeader>
+                <CardTitle>Informações de Contato</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {contactInfo.map((info, index) => {
+                  const Icon = info.icon;
+                  return (
+                    <div key={index} className="flex items-start space-x-3">
+                      <div className="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center">
+                        <Icon className="h-5 w-5 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-foreground">{info.title}</h3>
+                        <p className="text-foreground">{info.content}</p>
+                        <p className="text-sm text-muted-foreground">{info.description}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </CardContent>
+            </Card>
+
+            {/* Social Links */}
+            <Card className="shadow-medium">
+              <CardHeader>
+                <CardTitle>Redes Sociais</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 gap-3">
+                  {socialLinks.map((social, index) => (
+                    <Button
+                      key={index}
+                      variant="outline"
+                      className="justify-start hover:scale-105 transition-transform"
+                      asChild
+                    >
+                      <a href={social.url} target="_blank" rel="noopener noreferrer">
+                        <div className={`w-4 h-4 rounded-full ${social.color} mr-2`}></div>
+                        {social.name}
+                      </a>
+                    </Button>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quick Actions */}
+            <Card className="shadow-medium">
+              <CardHeader>
+                <CardTitle>Ações Rápidas</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Button variant="outline" className="w-full justify-start" asChild>
+                  <a href="/eventos">
+                    <Calendar className="h-4 w-4 mr-2" />
+                    Agendar Reunião
+                  </a>
+                </Button>
+                <Button variant="outline" className="w-full justify-start" asChild>
+                  <a href="/projetos">
+                    <Users className="h-4 w-4 mr-2" />
+                    Propor Parceria
+                  </a>
+                </Button>
+                <Button variant="outline" className="w-full justify-start">
+                  <MessageCircle className="h-4 w-4 mr-2" />
+                  Chat Online
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Team Section */}
+        <section className="mt-16">
+          <h2 className="text-3xl font-bold text-foreground mb-8 text-center">
+            Nossa Equipe
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {team.map((member, index) => (
+              <Card key={index} className="text-center hover:scale-105 transition-all duration-300 shadow-soft hover:shadow-medium">
+                <CardContent className="p-6">
+                  <div className="w-20 h-20 bg-gradient-primary rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-4">
+                    {member.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+                  </div>
+                  <h3 className="text-lg font-semibold text-foreground mb-1">
+                    {member.name}
+                  </h3>
+                  <p className="text-muted-foreground mb-3">
+                    {member.role}
+                  </p>
+                  <Button variant="outline" size="sm" asChild>
+                    <a href={`mailto:${member.email}`}>
+                      <Mail className="h-3 w-3 mr-1" />
+                      Contatar
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        {/* Map Section */}
+        <section className="mt-16">
+          <Card className="shadow-medium">
+            <CardHeader>
+              <CardTitle className="text-center">Como Chegar</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="bg-gradient-secondary rounded-lg h-64 flex items-center justify-center">
+                <div className="text-center">
+                  <MapPin className="h-12 w-12 text-primary mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-foreground mb-2">
+                    Campus do Pici - UFC
+                  </h3>
+                  <p className="text-muted-foreground">
+                    Bloco 910 - Departamento de Estatística
+                  </p>
+                  <Button variant="outline" className="mt-4">
+                    Ver no Google Maps
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+      </div>
+    </div>
+  );
+};
+
+export default Contato;

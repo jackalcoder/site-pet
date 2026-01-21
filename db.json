@@ -1,0 +1,11 @@
+{
+  "eventos": [
+    {
+      "id": 1,
+      "titulo": "Workshop Estatística Aplicada",
+      "descricao": "Evento sobre aplicações práticas de estatística",
+      "data": "2025-10-01",
+      "local": "Auditório UFC"
+    }
+  ]
+}

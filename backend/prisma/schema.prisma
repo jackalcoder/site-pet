@@ -1,0 +1,49 @@
+// backend/prisma/schema.prisma
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// NOVO: Definimos os tipos de projeto permitidos
+enum ProjectType {
+  pesquisa
+  ensino
+  extensao
+}
+
+// NOVO: Definimos os status de projeto permitidos
+enum ProjectStatus {
+  Em_Andamento
+  Ativo
+  Planejado
+  Concluido
+}
+
+model Projeto {
+  id           String   @id @default(uuid())
+  title        String // Renomeado de 'nome' para 'title' para alinhar com o frontend
+  description  String   @db.Text // Renomeado de 'descricao' para 'description'
+  fotoUrl      String?
+  createdAt    DateTime @default(now())
+  category     String?       // Ex: "Inteligência Artificial", "Bioestatística"
+  type         ProjectType?  // Usa o enum que definimos acima
+  participants String[]      // Campo do tipo array de strings
+  status       ProjectStatus?// Usa o enum que definimos acima
+  year         String?       // Ex: "2024"
+  tags         String[]      // Campo do tipo array de strings
+}
+
+// O modelo Evento continua o mesmo
+model Evento {
+  id          String   @id @default(uuid())
+  nome        String
+  descricao   String   @db.Text
+  data        DateTime
+  vagasTotais Int
+  createdAt   DateTime @default(now())
+}
