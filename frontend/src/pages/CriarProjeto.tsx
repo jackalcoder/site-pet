@@ -85,9 +85,9 @@ const CriarProjeto = () => {
                 <Select value={type} onValueChange={setType}>
                   <SelectTrigger><SelectValue placeholder="Selecione um tipo" /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Pesquisa">Pesquisa</SelectItem>
-                    <SelectItem value="Ensino">Ensino</SelectItem>
-                    <SelectItem value="Extensao">Extensão</SelectItem>
+                    <SelectItem value="pesquisa">Pesquisa</SelectItem>
+                    <SelectItem value="ensino">Ensino</SelectItem>
+                    <SelectItem value="extensao">Extensão</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

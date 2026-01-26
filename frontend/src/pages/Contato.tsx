@@ -42,21 +42,27 @@ const Contato = () => {
 
   const team = [
     {
-      name: "Prof. Dr. João Silva",
+      name: "Prof. Dr. Ronald Targino",
       role: "Tutor do PET",
-      email: "joao.silva@ufc.br",
+      email: "rtargino@ufc.br",
       photo: "/api/placeholder/100/100",
     },
     {
-      name: "Maria Clara Santos",
-      role: "Coordenadora de Projetos",
-      email: "maria.clara@alu.ufc.br",
+      name: "Luís Miguel Frazão de Sousa",
+      role: "PETiano",
+      email: "luis.miguel@alu.ufc.br",
       photo: "/api/placeholder/100/100",
     },
     {
-      name: "Pedro Lima Costa",
-      role: "Coordenador de Eventos",
-      email: "pedro.lima@alu.ufc.br",
+      name: "Ingryd França Sena de Melo",
+      role: "PETiana",
+      email: "ingryd.franca@alu.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+    {
+      name: "Kevin Evanilson de Oliveira Lima",
+      role: "PETiano",
+      email: "kevin.evanilson@alu.ufc.br",
       photo: "/api/placeholder/100/100",
     },
   ];
