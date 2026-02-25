@@ -63,19 +63,12 @@
     --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
@@ -188,4 +181,107 @@
       linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
     background-size: 20px 20px;
   }
+}
+
+/* ========================================================================== */
+/* ESTILOS PARA O CONTEÚDO DAS NOTÍCIAS (RICH TEXT)                           */
+/* Necessário porque o ReactQuill gera HTML puro que o Tailwind zera por padrão */
+/* ========================================================================== */
+
+.prose {
+  color: hsl(var(--foreground));
+  line-height: 1.75;
+}
+
+/* Imagens dentro da notícia */
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 2rem auto;
+  display: block;
+  box-shadow: var(--shadow-medium);
+}
+
+/* Títulos */
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: hsl(var(--primary));
+  line-height: 1.3;
+}
+
+.prose h1 { font-size: 2.25em; }
+.prose h2 { font-size: 1.75em; border-bottom: 1px solid hsl(var(--border)); padding-bottom: 0.5rem; }
+.prose h3 { font-size: 1.5em; }
+
+/* Parágrafos */
+.prose p {
+  margin-bottom: 1.25rem;
+}
+
+/* Links */
+.prose a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.prose a:hover {
+  color: hsl(var(--primary-dark));
+}
+
+/* Listas */
+.prose ul {
+  list-style-type: disc;
+  padding-left: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.prose ol {
+  list-style-type: decimal;
+  padding-left: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+}
+
+/* Citações (Blockquote) */
+.prose blockquote {
+  border-left: 4px solid hsl(var(--primary));
+  padding-left: 1rem;
+  margin-left: 0;
+  margin-right: 0;
+  font-style: italic;
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--muted) / 0.3);
+  padding: 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+/* Código */
+.prose pre {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+  font-family: monospace;
+}
+
+.prose code {
+  background-color: hsl(var(--muted));
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+  font-family: monospace;
+}
+
+.prose pre code {
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
 }

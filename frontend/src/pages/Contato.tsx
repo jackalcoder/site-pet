@@ -10,13 +10,13 @@ const Contato = () => {
     {
       icon: Mail,
       title: "Email",
-      content: "pet.estatistica@ufc.br",
+      content: "petestatisticaufc@gmail.com",
       description: "Resposta em até 24 horas",
     },
     {
       icon: Phone,
       title: "Telefone",
-      content: "(85) 3366-9000",
+      content: "(85) 4002-8922",
       description: "Segunda a sexta, 8h às 17h",
     },
     {
@@ -28,8 +28,8 @@ const Contato = () => {
     {
       icon: Clock,
       title: "Horários",
-      content: "Segunda a sexta: 8h às 17h",
-      description: "Sábados: 8h às 12h",
+      content: "Segunda a sexta: 8h às 15h",
+      description: "",
     },
   ];
 
@@ -65,11 +65,70 @@ const Contato = () => {
       email: "kevin.evanilson@alu.ufc.br",
       photo: "/api/placeholder/100/100",
     },
+    {
+      name: "Sara Martins de Oliveira",
+      role: "PETiana",
+      email: "sara.martins@alu.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+    {
+      name: "Nayla Moraes Ferreira",
+      role: "PETiana",
+      email: "nayla.moraes@alu.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+    {
+      name: "Antônia Millene Mota da Cunha Martins",
+      role: "PETiana",
+      email: "antonia.millene@alu.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+    {
+      name: "Eduardo Pontes de Vasconcelos",
+      role: "PETiano",
+      email: "eduardo.pontes@alu.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+    {
+      name: "Guilherme Ferreira Santos",
+      role: "PETiano",
+      email: "guilherme.ferreira@alu.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+    {
+      name: "Clayton Coelho Brito",
+      role: "PETiano",
+      email: "clayton.coelho@alu.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+    {
+      name: "Victor Madeiro de Souza",
+      role: "PETiano",
+      email: "victor.madeiro@alu.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+    {
+      name: "Lucas Gomes Ferreira",
+      role: "PETiano",
+      email: "lucas.gomes@alu.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+    {
+      name: "Andre Angelo de Souza Brasileiro",
+      role: "PETiano",
+      email: "andre.angelo@alu.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
+    {
+      name: "Gualberto Segundo Agamez Montalvo",
+      role: "Tutor",
+      email: "gsagamez@dema.ufc.br",
+      photo: "/api/placeholder/100/100",
+    },
   ];
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
       <section className="py-20 bg-gradient-hero text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
@@ -83,19 +142,18 @@ const Contato = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Contact Form */}
           <div className="lg:col-span-2">
-            <Card className="shadow-medium">
+            <Card className="shadow-medium h-full flex flex-col">
               <CardHeader>
                 <CardTitle className="text-2xl flex items-center">
                   <MessageCircle className="h-6 w-6 mr-2 text-primary" />
-                  Envie sua Mensagem
+                  Envie sua mensagem
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-6 flex-1 flex flex-col">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="name">Nome Completo</Label>
+                    <Label htmlFor="name">Nome completo</Label>
                     <Input id="name" placeholder="Seu nome" className="mt-1" />
                   </div>
                   <div>
@@ -115,15 +173,15 @@ const Contato = () => {
                   </div>
                 </div>
 
-                <div>
+                <div className="flex-1">
                   <Label htmlFor="message">Mensagem</Label>
                   <Textarea 
                     id="message" 
                     placeholder="Escreva sua mensagem aqui..." 
-                    className="mt-1 min-h-32"
+                    className="mt-1 min-h-32 h-full"
                   />
                 </div>
-
+                <p></p>
                 <div className="flex items-center space-x-2">
                   <input type="checkbox" id="newsletter" className="rounded" />
                   <Label htmlFor="newsletter" className="text-sm">
@@ -131,7 +189,7 @@ const Contato = () => {
                   </Label>
                 </div>
 
-                <Button size="lg" className="w-full md:w-auto">
+                <Button size="lg" className="w-full md:w-auto mt-auto">
                   <Send className="h-4 w-4 mr-2" />
                   Enviar Mensagem
                 </Button>
@@ -139,8 +197,7 @@ const Contato = () => {
             </Card>
           </div>
 
-          {/* Contact Info */}
-          <div className="space-y-6">
+          <div className="space-y-6 flex flex-col h-full">
             <Card className="shadow-medium">
               <CardHeader>
                 <CardTitle>Informações de Contato</CardTitle>
@@ -164,8 +221,7 @@ const Contato = () => {
               </CardContent>
             </Card>
 
-            {/* Social Links */}
-            <Card className="shadow-medium">
+            <Card className="shadow-medium flex-1 flex flex-col justify-center">
               <CardHeader>
                 <CardTitle>Redes Sociais</CardTitle>
               </CardHeader>
@@ -187,35 +243,9 @@ const Contato = () => {
                 </div>
               </CardContent>
             </Card>
-
-            {/* Quick Actions */}
-            <Card className="shadow-medium">
-              <CardHeader>
-                <CardTitle>Ações Rápidas</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <Button variant="outline" className="w-full justify-start" asChild>
-                  <a href="/eventos">
-                    <Calendar className="h-4 w-4 mr-2" />
-                    Agendar Reunião
-                  </a>
-                </Button>
-                <Button variant="outline" className="w-full justify-start" asChild>
-                  <a href="/projetos">
-                    <Users className="h-4 w-4 mr-2" />
-                    Propor Parceria
-                  </a>
-                </Button>
-                <Button variant="outline" className="w-full justify-start">
-                  <MessageCircle className="h-4 w-4 mr-2" />
-                  Chat Online
-                </Button>
-              </CardContent>
-            </Card>
           </div>
         </div>
 
-        {/* Team Section */}
         <section className="mt-16">
           <h2 className="text-3xl font-bold text-foreground mb-8 text-center">
             Nossa Equipe
@@ -245,7 +275,6 @@ const Contato = () => {
           </div>
         </section>
 
-        {/* Map Section */}
         <section className="mt-16">
           <Card className="shadow-medium">
             <CardHeader>

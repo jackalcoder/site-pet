@@ -1,5 +1,6 @@
 import { Mail, Phone, MapPin, Facebook, Instagram, Twitter, Linkedin, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoPet from "@/assets/logo-pet-bg.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -11,8 +12,8 @@ const Footer = () => {
           {/* About Section */}
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-3 mb-4">
-              <div className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center">
-                <span className="text-2xl font-bold">📊</span>
+              <div className="w-11 h-11 items-center justify-center">
+                <span className="text-2xl font-bold"><img src={logoPet} alt="" /></span>
               </div>
               <div>
                 <h3 className="text-xl font-bold">PET Estatística UFC</h3>
@@ -48,11 +49,11 @@ const Footer = () => {
               </div>
               <div className="flex items-center space-x-2 text-sm">
                 <Mail className="h-4 w-4 opacity-75" />
-                <span className="opacity-90">pet.estatistica@ufc.br</span>
+                <span className="opacity-90">petestatisticaufc@gmail.com</span>
               </div>
               <div className="flex items-center space-x-2 text-sm">
                 <Phone className="h-4 w-4 opacity-75" />
-                <span className="opacity-90">(85) 3366-9000</span>
+                <span className="opacity-90">(85) 4002-8922</span>
               </div>
             </div>
           </div>
@@ -101,9 +102,6 @@ const Footer = () => {
         <div className="border-t border-white/20 mt-8 pt-8 text-center">
           <p className="text-sm opacity-75">
             © {currentYear} PET Estatística UFC. Todos os direitos reservados.
-          </p>
-          <p className="text-xs opacity-60 mt-1">
-            Desenvolvido com 💙 para a comunidade acadêmica
           </p>
         </div>
       </div>

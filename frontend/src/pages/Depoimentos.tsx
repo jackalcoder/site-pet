@@ -85,10 +85,10 @@ const Depoimentos = () => {
   };
 
   const stats = [
-    { label: "Ex-Petianos Formados", value: "150+" },
-    { label: "Taxa de Empregabilidade", value: "98%" },
+    { label: "Ex-Petianos Formados", value: "50+" },
+    { label: "Taxa de Empregabilidade", value: "78%" },
     { label: "Aprovações em Pós-Graduação", value: "75%" },
-    { label: "Média de Satisfação", value: "4.9/5" },
+    { label: "Média de Satisfação", value: "4.8/5" },
   ];
 
   return (

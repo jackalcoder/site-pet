@@ -8,24 +8,24 @@ import statsBackground from "@/assets/stats-bg.jpg";
 const Index = () => {
   const stats = [
     { label: "Petianos Ativos", value: "12", icon: Users },
-    { label: "Projetos Desenvolvidos", value: "45+", icon: BookOpen },
-    { label: "Eventos Realizados", value: "80+", icon: Calendar },
-    { label: "Anos de Excelência", value: "15+", icon: Award },
+    { label: "Projetos Desenvolvidos", value: "15+", icon: BookOpen },
+    { label: "Eventos Realizados", value: "20+", icon: Calendar },
+    { label: "Anos de Excelência", value: "17", icon: Award },
   ];
 
   const highlights = [
     {
-      title: "Pesquisa Inovadora",
+      title: "Pesquisa",
       description: "Desenvolvemos pesquisas de ponta em análise estatística aplicada",
       link: "/projetos",
     },
     {
-      title: "Ensino de Qualidade",
+      title: "Ensino",
       description: "Promovemos a excelência no ensino através de monitoria e tutoriais",
       link: "/materiais",
     },
     {
-      title: "Extensão Universitária",
+      title: "Extensão",
       description: "Conectamos a universidade com a comunidade através de projetos sociais",
       link: "/eventos",
     },
@@ -35,10 +35,19 @@ const Index = () => {
     <div className="min-h-screen">
       {/* Hero Section */}
       <section 
-        className="relative min-h-screen flex items-center justify-center bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroImage})` }}
+        className="relative min-h-screen flex items-center justify-center overflow-hidden"
       >
+        {/* CAMADA DA IMAGEM */}
+        {/* blur-sm aplica o desfoque. scale-105 evita bordas brancas nas laterais */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center blur-sm scale-105"
+          style={{ backgroundImage: `url(${heroImage})` }}
+        />
+
+        {/* CAMADA DO GRADIENTEEEEE */}
         <div className="absolute inset-0 bg-gradient-primary/80"></div>
+
+        {/* CONTEÚDO */}
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
           <div className="animate-slide-up">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">

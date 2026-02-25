@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, BarChart3, Users, Calendar, BookOpen, Newspaper, MessageSquare, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoPet from "@/assets/logo-pet.png";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -26,9 +27,11 @@ const Navigation = () => {
           {/* Logo */}
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center">
-                <BarChart3 className="h-6 w-6 text-primary-foreground animate-pulse-soft" />
-              </div>
+              <img 
+                src={logoPet} 
+                alt="Logo PET Estatística" 
+                className="h-14 w-auto object-contain" 
+              />
               <div className="hidden sm:block">
                 <h1 className="text-xl font-bold text-primary">PET Estatística</h1>
                 <p className="text-xs text-muted-foreground">UFC</p>
